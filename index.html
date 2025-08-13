@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            padding: 40px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4em;
+            font-weight: bold;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .profile-info {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .experience-item {
+            background: #f8f9fa;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #764ba2;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .experience-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .experience-item h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .file-upload-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .upload-box {
+            background: #f8f9fa;
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-box:hover {
+            border-color: #764ba2;
+            background: #f0f2ff;
+        }
+
+        .upload-box.active {
+            border-color: #28a745;
+            background: #f0fff4;
+        }
+
+        .upload-box input[type="file"] {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .file-info {
+            margin-top: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            display: none;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .contact-item {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            .profile-grid, .file-upload-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: #28a745;
+            color: white;
+            border-radius: 5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Your Name</h1>
+            <p>Student | Researcher | Developer</p>
+        </div>
+
+        <div class="content">
+            <!-- Profile Section -->
+            <div class="section">
+                <h2>Profile</h2>
+                <div class="profile-grid">
+                    <div class="profile-image">
+                        YN
+                    </div>
+                    <div class="profile-info">
+                        <h3>About Me</h3>
+                        <p>I am a dedicated student with a passion for technology and research. Currently pursuing my degree, I have gained valuable experience in web development, research methodology, and data analysis. My academic journey has been focused on improving digital systems and user experiences through innovative solutions.</p>
+                        
+                        <h4 style="margin-top: 20px; color: #667eea;">Key Skills</h4>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>Web Development</li>
+                            <li>Research & Analysis</li>
+                            <li>Database Management</li>
+                            <li>User Experience Design</li>
+                            <li>Technical Documentation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience Section -->
+            <div class="section">
+                <h2>Academic Experience</h2>
+                
+                <div class="experience-item">
+                    <h3>Research Project - Third Year College</h3>
+                    <p><strong>Title:</strong> "Enhancing Online Public Access Catalog Through Web-Based Survey Feedback and Analysis"</p>
+                    <p><strong>Duration:</strong> Academic Year 2023-2024</p>
+                    <p>Conducted comprehensive research on improving library catalog systems through user feedback mechanisms. Developed web-based survey tools to collect user experiences and analyzed data to propose enhancements to public access catalog systems. The research focused on bridging the gap between traditional library systems and modern user expectations.</p>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Web Development Projects</h3>
+                    <p><strong>Focus:</strong> Frontend and Backend Development</p>
+                    <p>Developed various web applications using modern technologies. Gained experience in creating responsive designs, implementing user feedback systems, and working with databases. Projects included e-commerce platforms, content management systems, and interactive web applications.</p>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Academic Achievements</h3>
+                    <p><strong>Coursework:</strong> Computer Science & Information Technology</p>
+                    <p>Strong academic performance in core subjects including programming, database design, system analysis, and web technologies. Consistently demonstrated ability to apply theoretical knowledge to practical projects and research initiatives.</p>
+                </div>
+            </div>
+
+            <!-- File Upload Section -->
+            <div class="section">
+                <h2>Documents</h2>
+                <div class="file-upload-section">
+                    <div class="upload-box" onclick="document.getElementById('resume-upload').click()">
+                        <div class="upload-icon">📄</div>
+                        <div class="upload-text">
+                            <strong>Upload Resume</strong><br>
+                            Click here to upload your resume/CV
+                        </div>
+                        <input type="file" id="resume-upload" accept=".pdf,.doc,.docx" onchange="handleFileUpload(this, 'resume')">
+                        <div class="file-info" id="resume-info"></div>
+                    </div>
+
+                    <div class="upload-box" onclick="document.getElementById('research-upload').click()">
+                        <div class="upload-icon">📊</div>
+                        <div class="upload-text">
+                            <strong>Upload Research Paper</strong><br>
+                            "Enhancing Online Public Access Catalog..."
+                        </div>
+                        <input type="file" id="research-upload" accept=".pdf,.doc,.docx" onchange="handleFileUpload(this, 'research')">
+                        <div class="file-info" id="research-info"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="section">
+                <h2>Contact Information</h2>
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-item">📧 your.email@example.com</div>
+                    <div class="contact-item">📱 +63 XXX XXX XXXX</div>
+                    <div class="contact-item">🌍 Cebu City, Philippines</div>
+                    <div class="contact-item">💼 LinkedIn: /in/yourprofile</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Store uploaded files in memory
+        let uploadedFiles = {
+            resume: null,
+            research: null
+        };
+
+        function handleFileUpload(input, type) {
+            const file = input.files[0];
+            if (file) {
+                // Store file in memory
+                uploadedFiles[type] = file;
+                
+                // Update UI
+                const uploadBox = input.parentElement;
+                const fileInfo = document.getElementById(type + '-info');
+                
+                uploadBox.classList.add('active');
+                fileInfo.style.display = 'block';
+                fileInfo.innerHTML = `
+                    <strong>File uploaded:</strong> ${file.name}<br>
+                    <small>Size: ${formatFileSize(file.size)} | Type: ${file.type}</small>
+                    <button class="btn" onclick="downloadFile('${type}')" style="margin-left: 10px; padding: 5px 15px; font-size: 0.9em;">Download</button>
+                `;
+                
+                showNotification(`${type === 'resume' ? 'Resume' : 'Research paper'} uploaded successfully!`);
+            }
+        }
+
+        function downloadFile(type) {
+            const file = uploadedFiles[type];
+            if (file) {
+                const url = URL.createObjectURL(file);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = file.name;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showNotification('File download started!');
+            }
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Add smooth scrolling for better UX
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add fade-in animation to sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                
+                setTimeout(() => {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>
